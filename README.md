@@ -1,5 +1,7 @@
 # rust-receiving-code-review
 
+[![CI](https://github.com/Innerdialogue/rust-receiving-code-review/actions/workflows/ci.yml/badge.svg)](https://github.com/Innerdialogue/rust-receiving-code-review/actions/workflows/ci.yml)
+
 A portable AI agent skill (`SKILL.md`) for evaluating and acting on **code-review feedback for Rust pull requests with technical rigour**. It treats review comments as claims to verify rather than instructions to execute: it reads and classifies every comment before editing, verifies each claim with `rustc`, `cargo check --all-targets`, `cargo test`, rustdoc, and Clippy, and checks Rust-specific regression traps (`Send`/`Sync` auto-trait loss, semver and public API breaks, `Drop` order and panic or error-type changes, `.clone()` removal versus lifetime churn, `unsafe` invariant erosion, and feature or MSRV impact). It then applies valid fixes one at a time with fresh Cargo gates, adapts suggestions whose concern is real but whose fix breaks a contract, and pushes back with evidence when a suggestion is wrong.
 
 ## When to use this skill
