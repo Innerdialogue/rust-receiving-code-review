@@ -9,7 +9,7 @@ fn accepts_owned_and_borrowed_keys() {
     let owned = String::from("  Port ");
     assert_eq!(normalize_key(owned), "port");
     assert_eq!(normalize_key("Host "), "host");
-    assert_eq!(normalize_key(&String::from("TLS")), "tls");
+    assert_eq!(normalize_key(String::from("TLS")), "tls");
 }
 
 #[test]

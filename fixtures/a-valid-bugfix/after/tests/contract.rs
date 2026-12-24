@@ -38,7 +38,10 @@ fn preview_is_always_a_char_boundary_prefix() {
     for limit in 0..=text.len() + 2 {
         let p = preview(text, limit);
         assert!(text.starts_with(p), "preview {p:?} is not a prefix");
-        assert!(p.len() <= limit.min(text.len()), "preview {p:?} exceeds limit {limit}");
+        assert!(
+            p.len() <= limit.min(text.len()),
+            "preview {p:?} exceeds limit {limit}"
+        );
         let rest = &text[p.len()..];
         if let Some(next) = rest.chars().next() {
             assert!(

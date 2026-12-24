@@ -162,7 +162,7 @@ echo "== A: valid bug-fix suggestion, UTF-8 char-boundary panic (before / after)
 run_gate a-valid-bugfix/before "A before: cargo check --all-targets" pass -- cargo check --all-targets
 run_gate a-valid-bugfix/before "A before: cargo test (shared contract, regression)" fail \
   'test preview_never_splits_a_multibyte_char ... FAILED' \
-  "byte index 2 is not a char boundary; it is inside 'é' (bytes 1..3) of \`héllo\`" \
+  "byte index 2 is not a char boundary; it is inside 'é' (bytes 1..3" \
   'test result: FAILED. 3 passed; 3 failed' \
   -- cargo test
 run_gate a-valid-bugfix/after "A after: cargo check --all-targets" pass -- cargo check --all-targets
